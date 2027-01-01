@@ -1,241 +1,243 @@
 
 <div id="threads-guide">
 <style>
-#threads-guide {
-  --tg-bg:#0b1222;
-  --tg-card:#14213a;
-  --tg-text:#e5edfa;
-  --tg-muted:#91a3c0;
-  --tg-accent:#2788e8;
-  --tg-accent-light:#1b3152;
-  --tg-border:#253754;
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--tg-text);
-  background:#080e1b;
-  line-height:1.65;
-  width:100%;
-  overflow:hidden;
+#threads-guide{
+ --bg:#080e1b;--card:#14213a;--text:#e5edfa;
+ --muted:#91a3c0;--blue:#2788e8;--purple:#a66be0;
+ --border:#253754;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:var(--text);background:var(--bg);line-height:1.65;
+ width:100%;overflow:hidden;
 }
 #threads-guide *{box-sizing:border-box}
-#threads-guide a{color:inherit;text-decoration:none}
-#threads-guide .tg-wrap{max-width:1000px;margin:auto;padding:28px 22px 70px}
-#threads-guide .tg-hero{
-  background:linear-gradient(120deg,#101b32,#172c4d 60%,#30234c);
-  color:#fff;border-radius:25px;padding:48px 42px;
-  position:relative;overflow:hidden;
-  border:1px solid #263957;
-  box-shadow:0 12px 35px rgba(0,0,0,.35);
+#threads-guide .wrap{max-width:1050px;margin:auto;padding:26px 20px 60px}
+#threads-guide .hero{
+ position:relative;overflow:hidden;padding:48px 40px;
+ border:1px solid #293c5e;border-radius:24px;
+ background:linear-gradient(125deg,#101b32,#172c4d 60%,#30234c);
+ box-shadow:0 15px 45px #0006;
+ animation:heroDraw 1.1s ease both;
 }
-#threads-guide .tg-hero:after{
-  content:"";position:absolute;width:280px;height:280px;
-  border-radius:50%;background:rgba(39,136,232,.10);
-  right:-65px;top:-95px;
+#threads-guide .hero:after{
+ content:"";position:absolute;width:300px;height:300px;
+ right:-100px;top:-130px;border-radius:50%;
+ background:radial-gradient(circle,#8b6bd033,transparent 70%);
 }
-#threads-guide .tg-kicker{
-  font-size:12px;letter-spacing:2px;text-transform:uppercase;
-  color:#83baff;font-weight:700
+#threads-guide .kicker{color:#83baff;font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+#threads-guide h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:12px 0;color:#fff}
+#threads-guide .hero p{max-width:650px;color:#d2def2;font-size:17px;margin:0}
+#threads-guide .tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+#threads-guide .tag{border:1px solid #ffffff44;padding:6px 12px;border-radius:30px;font-size:12px;color:#fff}
+#threads-guide .tabs{
+ display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 20px;
+ padding:7px;border:1px solid var(--border);border-radius:15px;
+ background:#101b2e;box-shadow:0 7px 22px #0003;
 }
-#threads-guide h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:14px 0 16px;color:#fff}
-#threads-guide .tg-hero p{max-width:620px;color:#d5e2f7;font-size:17px;margin:0}
-#threads-guide .tg-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
-#threads-guide .tg-tag{font-size:12px;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;color:#fff}
-#threads-guide .tg-layout{display:block;margin-top:25px}
-#threads-guide .tg-content{min-width:0;width:100%}
-#threads-guide .tg-section{
-  background:linear-gradient(145deg,#14213a,#111c31);
-  border:1px solid #263754;
-  border-radius:18px;padding:27px;margin-bottom:17px;
-  scroll-margin-top:20px;
-  box-shadow:0 7px 22px rgba(0,0,0,.24);
-  transition:border-color .2s ease,box-shadow .2s ease;
+#threads-guide .tab{
+ flex:1;min-width:145px;border:0;border-radius:10px;
+ padding:13px 16px;background:transparent;color:#aebdd5;
+ font-size:14px;font-weight:700;cursor:pointer;transition:.25s;
 }
-#threads-guide .tg-section:hover{border-color:#34517b}
-#threads-guide .tg-section h2{font-size:23px;line-height:1.25;margin:0 0 15px;color:#f0f4ff}
-#threads-guide .tg-section h3{font-size:16px;margin:20px 0 8px;color:#a9c8f5}
-#threads-guide .tg-section p{margin:8px 0;color:#c0cce0}
-#threads-guide .tg-section ul,#threads-guide .tg-section ol{padding-left:21px;color:#c0cce0;margin:10px 0}
-#threads-guide .tg-section li{padding:3px 0;color:#c0cce0}
-#threads-guide .tg-note{
-  background:#192b49;border-left:3px solid #398ee9;
-  padding:14px 16px;border-radius:9px;margin:16px 0;color:#d5e5ff
+#threads-guide .tab:hover{background:#1b2d49;color:#fff}
+#threads-guide .tab.active{
+ background:linear-gradient(110deg,#2369b5,#6650a0);
+ color:#fff;box-shadow:0 4px 14px #0004;
 }
-#threads-guide .tg-muted{color:#91a3c0;font-size:13px}
-#threads-guide .tg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-#threads-guide .tg-mini{
-  background:#1a2a45;border:1px solid #2a4265;
-  padding:16px;border-radius:13px;
-  box-shadow:0 4px 12px rgba(0,0,0,.15)
+#threads-guide .panel{display:none}
+#threads-guide .panel.active{display:block;animation:panelDraw .7s ease both}
+#threads-guide .section{
+ background:linear-gradient(145deg,#14213a,#111c31);
+ border:1px solid var(--border);border-radius:17px;
+ padding:25px;margin-bottom:16px;
+ box-shadow:0 7px 22px #0003;
+ animation:cardDraw .7s ease both;
 }
-#threads-guide .tg-mini strong{display:block;margin-bottom:4px;color:#a8caff}
-#threads-guide .tg-mini p{font-size:13px;margin:0}
-#threads-guide .tg-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
-#threads-guide .tg-step{
-  background:#1a2a45;border:1px solid #2a4265;
-  border-radius:12px;padding:13px 10px;
-  box-shadow:0 4px 12px rgba(0,0,0,.15)
+#threads-guide .section h2{font-size:22px;line-height:1.3;color:#f0f4ff;margin:0 0 14px}
+#threads-guide .section h3{font-size:16px;color:#a9c8f5;margin:20px 0 8px}
+#threads-guide p{margin:8px 0;color:#c0cce0}
+#threads-guide ul{padding-left:21px;color:#c0cce0;margin:10px 0}
+#threads-guide li{padding:3px 0}
+#threads-guide strong{color:#eef4ff}
+#threads-guide .note{
+ background:#192b49;border-left:3px solid var(--blue);
+ padding:14px 16px;border-radius:9px;margin:16px 0;color:#d5e5ff;
 }
-#threads-guide .tg-step b{display:block;color:#48a3ff;font-size:12px;margin-bottom:6px}
-#threads-guide .tg-step span{font-size:13px;font-weight:650;line-height:1.35;display:block;color:#dce8fa}
-#threads-guide .tg-table-wrap{overflow-x:auto;margin:14px 0}
+#threads-guide .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#threads-guide .mini{
+ background:#1a2a45;border:1px solid #2a4265;
+ padding:16px;border-radius:12px;box-shadow:0 4px 12px #0002;
+}
+#threads-guide .mini strong{display:block;color:#a8caff;margin-bottom:4px}
+#threads-guide .mini p{font-size:13px;margin:0}
+#threads-guide .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+#threads-guide .step{background:#1a2a45;border:1px solid #2a4265;border-radius:12px;padding:13px 10px}
+#threads-guide .step b{display:block;color:#48a3ff;font-size:12px;margin-bottom:6px}
+#threads-guide .step span{font-size:13px;font-weight:650;line-height:1.35;display:block;color:#dce8fa}
+#threads-guide .pay{
+ background:linear-gradient(120deg,#172c50,#253c70 65%,#49336c);
+ border:1px solid #36517e;border-radius:16px;padding:22px;margin:17px 0;
+ box-shadow:0 8px 22px #0004;
+}
+#threads-guide .pay strong{font-size:clamp(30px,5vw,42px);display:block;line-height:1.2;color:#c18af0}
+#threads-guide .pay p{color:#eee8ff}
+#threads-guide .table-wrap{overflow-x:auto;margin:14px 0}
 #threads-guide table{border-collapse:collapse;width:100%;min-width:390px;font-size:14px}
-#threads-guide th,#threads-guide td{padding:12px 13px;border-bottom:1px solid #2b3e5b;text-align:left}
-#threads-guide th{font-size:12px;color:#a9c5ed;background:#1c2d4a}
+#threads-guide th,#threads-guide td{padding:12px;border-bottom:1px solid #2b3e5b;text-align:left}
+#threads-guide th{background:#1c2d4a;color:#a9c5ed;font-size:12px}
 #threads-guide td{color:#d5e0f2}
 #threads-guide td:last-child{font-weight:750;color:#79baff}
-#threads-guide .tg-pay{
-  background:linear-gradient(120deg,#172c50,#253c70 65%,#49336c);
-  color:white;border-radius:16px;padding:22px;margin:17px 0;
-  border:1px solid #36517e;
-  box-shadow:0 8px 22px rgba(0,0,0,.25)
+#threads-guide details{border:1px solid #2a3e5d;border-radius:11px;padding:14px 15px;margin:9px 0;background:#182640}
+#threads-guide summary{cursor:pointer;font-weight:700;color:#dce9ff}
+#threads-guide details p{font-size:14px;margin-top:10px;color:#b9c8df}
+#threads-guide .about-intro{
+ background:linear-gradient(130deg,#172d4e,#292448);
+ border:1px solid #344b70;border-radius:17px;padding:26px;
+ margin-bottom:16px;
 }
-#threads-guide .tg-pay strong{font-size:clamp(30px,5vw,42px);display:block;line-height:1.2;margin:4px 0;color:#b77bea}
-#threads-guide .tg-pay p{color:#eee8ff;margin:4px 0}
-#threads-guide details{border:1px solid #2a3e5d;border-radius:11px;padding:13px 15px;margin:9px 0;background:#182640}
-#threads-guide summary{cursor:pointer;font-weight:700;font-size:14px;color:#dce9ff}
-#threads-guide details p{font-size:14px;margin:10px 0 2px;color:#b9c8df}
-#threads-guide .tg-footer{text-align:center;color:#8193b1;font-size:12px;padding:20px}
-#threads-guide .tg-top{display:inline-block;color:#63aaff;font-size:13px;font-weight:700;margin-top:12px}
-@media(max-width:800px){
-  #threads-guide .tg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #threads-guide .tg-hero{padding:34px 25px}
+#threads-guide .about-intro h2{font-size:25px;color:#fff;margin:0 0 12px}
+#threads-guide .about-intro p{color:#d3def1}
+#threads-guide .about-label{color:#8fc3ff;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+#threads-guide .footer{text-align:center;color:#8193b1;font-size:12px;padding:22px}
+#threads-guide .back{color:#63aaff;font-weight:700}
+@keyframes heroDraw{
+ from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px)}
+ to{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+}
+@keyframes panelDraw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardDraw{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:750px){
+ #threads-guide .hero{padding:32px 23px}
+ #threads-guide .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
-  #threads-guide .tg-wrap{padding:14px 12px 45px}
-  #threads-guide .tg-section{padding:20px 17px}
-  #threads-guide .tg-section h2{font-size:20px}
-  #threads-guide .tg-grid{grid-template-columns:1fr}
+ #threads-guide .wrap{padding:13px 11px 40px}
+ #threads-guide .section{padding:19px 16px}
+ #threads-guide .grid{grid-template-columns:1fr}
+ #threads-guide .tab{min-width:100%;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+ #threads-guide *,#threads-guide *:before{animation:none!important;transition:none!important}
 }
 </style>
 
-<div class="tg-wrap">
-<header class="tg-hero">
-  <div class="tg-kicker">Рабочая инструкция</div>
-  <h1>Threads-менеджер</h1>
-  <p>Всё, что нужно знать о работе: задачи, публикации, рабочие аккаунты, учёт регистраций и заработок.</p>
-  <div class="tg-hero-tags">
-    <span class="tg-tag">Свободный график</span>
-    <span class="tg-tag">Удалённая работа</span>
-    <span class="tg-tag">Оплата за результат</span>
-  </div>
+<div class="wrap">
+<header class="hero">
+ <div class="kicker">Работа • Обучение • Развитие</div>
+ <h1>Threads-менеджер</h1>
+ <p>Информация о проекте, условиях сотрудничества и возможностях работы. Всё, что нужно знать перед началом.</p>
+ <div class="tags">
+  <span class="tag">Удалённая работа</span>
+  <span class="tag">Свободный график</span>
+  <span class="tag">Оплата за результат</span>
+ </div>
 </header>
 
-<div class="tg-layout">
-<main class="tg-content">
+<nav class="tabs" aria-label="Разделы сайта">
+ <button class="tab active" data-tab="vacancy">Вакансия</button>
+ <button class="tab" data-tab="about">О проекте</button>
+ <button class="tab" data-tab="faq">Вопросы и ответы</button>
+</nav>
 
-<section class="tg-section" id="tg-1">
+<div class="panel active" id="panel-vacancy">
+
+<section class="section">
 <h2>01. О работе и задачах</h2>
 <p><strong>Ваша роль:</strong> Threads-менеджер.</p>
 <p>Основная задача — привлекать заинтересованных людей через социальную сеть Threads и приглашать их зарегистрироваться на бесплатные мероприятия.</p>
-<p>Вы будете работать с разными предложениями (офферами). Чаще всего это бесплатные образовательные мероприятия:</p>
-<div class="tg-grid">
-  <div class="tg-mini"><strong>Марафоны</strong><p>Обучающие программы и тематические активности.</p></div>
-  <div class="tg-mini"><strong>Вебинары и эфиры</strong><p>Онлайн-встречи с преподавателями и экспертами.</p></div>
-  <div class="tg-mini"><strong>Мастер-классы</strong><p>Практические занятия и обучение новым навыкам.</p></div>
-  <div class="tg-mini"><strong>Другие мероприятия</strong><p>Тематические встречи и образовательные проекты.</p></div>
+<p>Вы будете работать с разными предложениями:</p>
+<div class="grid">
+<div class="mini"><strong>Марафоны</strong><p>Обучающие программы и тематические активности.</p></div>
+<div class="mini"><strong>Вебинары и эфиры</strong><p>Онлайн-встречи с преподавателями и экспертами.</p></div>
+<div class="mini"><strong>Мастер-классы</strong><p>Практические занятия и обучение новым навыкам.</p></div>
+<div class="mini"><strong>Другие мероприятия</strong><p>Тематические встречи и образовательные проекты.</p></div>
 </div>
-<p>Тематики могут быть совершенно разными: шитьё, рукоделие, психология, ландшафтный дизайн, трейдинг, криптовалюты и другие направления.</p>
-<div class="tg-note"><strong>Сейчас я набираю первую команду для работы с онлайн-школами шитья.</strong> В дальнейшем направления могут расширяться, поэтому со временем могут появляться предложения из других тематик.</div>
+<p>Тематики могут быть разными: шитьё, рукоделие, психология, ландшафтный дизайн, трейдинг, криптовалюты и другие направления.</p>
+<div class="note"><strong>Сейчас я набираю первую команду для работы с онлайн-школами шитья.</strong></div>
 </section>
 
-<section class="tg-section" id="tg-2">
+<section class="section">
 <h2>02. Что именно мы продвигаем</h2>
-<p>Я сотрудничаю со сторонними организаторами и онлайн-школами. У них есть собственные преподаватели, эксперты и команды, которые проводят бесплатные образовательные мероприятия.</p>
-<p>На таких мероприятиях участники знакомятся с преподавателем, онлайн-школой и её программами, получают полезную информацию и возможность научиться чему-то новому.</p>
-<p>После бесплатной части организаторы могут предлагать участникам платные программы и дополнительные тарифы.</p>
-<div class="tg-note"><strong>Важно:</strong> я самостоятельно не провожу обучение и не организую эти мероприятия. Моя задача — привлекать заинтересованную аудиторию для организаторов. Вы будете приглашать людей принять участие в бесплатных вебинарах, марафонах и мастер-классах.</div>
+<p>Я сотрудничаю со сторонними организаторами и онлайн-школами. У них есть преподаватели и эксперты, которые проводят бесплатные образовательные мероприятия.</p>
+<p>На мероприятиях участники знакомятся с преподавателем и программами обучения, получают полезную информацию и возможность научиться чему-то новому.</p>
+<p>После бесплатной части организаторы могут предлагать участникам платные программы.</p>
+<div class="note"><strong>Важно:</strong> я не провожу обучение самостоятельно. Ваша задача — приглашать заинтересованных людей на бесплатные вебинары, марафоны и мастер-классы.</div>
 </section>
 
-<section class="tg-section" id="tg-3">
+<section class="section">
 <h2>03. Как устроена работа</h2>
-<p>Рабочий процесс состоит из нескольких простых этапов:</p>
-<div class="tg-steps">
-  <div class="tg-step"><b>ШАГ 01</b><span>Публикация ветки в Threads</span></div>
-  <div class="tg-step"><b>ШАГ 02</b><span>Отклик аудитории</span></div>
-  <div class="tg-step"><b>ШАГ 03</b><span>Отправка ссылки</span></div>
-  <div class="tg-step"><b>ШАГ 04</b><span>Регистрация пользователя</span></div>
-  <div class="tg-step"><b>ШАГ 05</b><span>Учёт результата</span></div>
+<div class="steps">
+<div class="step"><b>ШАГ 01</b><span>Публикация в Threads</span></div>
+<div class="step"><b>ШАГ 02</b><span>Отклик аудитории</span></div>
+<div class="step"><b>ШАГ 03</b><span>Отправка ссылки</span></div>
+<div class="step"><b>ШАГ 04</b><span>Регистрация</span></div>
+<div class="step"><b>ШАГ 05</b><span>Учёт результата</span></div>
 </div>
-<p>Вы публикуете ветку в Threads и приглашаете аудиторию принять участие в бесплатном мероприятии. Пользователи проявляют интерес, оставляют комментарии или пишут вам в личные сообщения. Вы отправляете им индивидуальную ссылку.</p>
-<p>Далее человек самостоятельно переходит на сайт организатора и регистрируется. Регистрация учитывается за вами благодаря индивидуальной ссылке с UTM-метками.</p>
+<p>Вы публикуете ветку, приглашаете аудиторию на бесплатное мероприятие, отвечаете заинтересованным людям и отправляете им индивидуальную ссылку.</p>
+<p>Пользователь самостоятельно регистрируется на сайте организатора. Регистрация учитывается за вами благодаря UTM-меткам.</p>
 </section>
 
-<section class="tg-section" id="tg-4">
+<section class="section">
 <h2>04. Нужно ли продавать и общаться с клиентами?</h2>
-<div class="tg-note"><strong>Нет. Продавать ничего не нужно.</strong> Вам не требуется консультировать участников, убеждать их покупать обучение или закрывать на оплату.</div>
-<p>Ваша задача — привлечь заинтересованного человека и направить его по ссылке.</p>
-<p>Всю дальнейшую информацию о мероприятии, условиях участия и регистрации пользователь получает непосредственно на сайте организатора.</p>
+<div class="note"><strong>Нет. Продавать ничего не нужно.</strong> Вам не требуется консультировать участников, убеждать их покупать обучение или закрывать на оплату.</div>
+<p>Ваша задача — привлечь заинтересованного человека и направить его по ссылке. Дальше пользователь самостоятельно знакомится с условиями мероприятия.</p>
 </section>
 
-<section class="tg-section" id="tg-5">
+<section class="section">
 <h2>05. Ежедневные обязанности</h2>
-<p>Основная работа — создание и публикация контента в Threads с целью привлечения регистраций.</p>
-<h3>Что нужно делать самостоятельно</h3>
 <ul>
 <li>Писать тексты публикаций, придумывать заголовки и темы.</li>
 <li>Создавать и публиковать ветки в Threads.</li>
-<li>Анализировать результаты публикаций и пробовать разные варианты подачи.</li>
-<li>При необходимости создавать изображения, баннеры и другие визуальные материалы.</li>
+<li>Анализировать результаты и тестировать разные варианты подачи.</li>
+<li>При необходимости создавать изображения и визуальные материалы.</li>
 <li>Отвечать на комментарии заинтересованных пользователей.</li>
-<li>Отправлять заинтересованным людям ссылки на мероприятия.</li>
+<li>Отправлять ссылки на мероприятия.</li>
 <li>При необходимости общаться с пользователями в личных сообщениях.</li>
 </ul>
-<div class="tg-note">Я предоставляю информацию о мероприятиях, примеры успешных публикаций и рекомендации по работе. Готовый контент на каждый день не выдаётся: самостоятельно придумывать интересные публикации — одна из основных задач. От этого во многом зависит количество регистраций.</div>
+<div class="note">Я предоставляю информацию о мероприятиях, примеры успешных публикаций и рекомендации. Готовый контент на каждый день не выдаётся: самостоятельно придумывать интересные публикации — одна из основных задач.</div>
 </section>
 
-<section class="tg-section" id="tg-6">
+<section class="section">
 <h2>06. Количество публикаций</h2>
-<div class="tg-pay">
-<p>Рекомендуемая активность</p>
-<strong>3–10 веток в день</strong>
-<p>С одного аккаунта Threads.</p>
-</div>
-<p>Точное количество зависит от состояния аккаунта и получаемых охватов:</p>
+<div class="pay"><p>Рекомендуемая активность</p><strong>3–10 веток в день</strong><p>С одного аккаунта Threads.</p></div>
 <ul>
-<li>Если аккаунт только начинает развиваться, можно публиковать меньше.</li>
-<li>Если публикации набирают хорошие охваты, количество веток можно постепенно увеличивать.</li>
-<li>Если отдельные публикации хорошо работают, можно экспериментировать с похожими темами и форматами.</li>
+<li>Для нового аккаунта можно начинать с меньшего количества.</li>
+<li>Если публикации набирают хорошие охваты, количество можно постепенно увеличивать.</li>
+<li>Рекомендуемый интервал между публикациями — около часа.</li>
 </ul>
-<p>Публиковать можно в свободное время. Рекомендуемый интервал между публикациями — примерно один час. Это рекомендация, а не обязательное требование.</p>
-<div class="tg-note"><strong>Если вести три аккаунта:</strong> ориентир составляет от 9 до 30 веток ежедневно суммарно.</div>
+<div class="note"><strong>Если вести три аккаунта:</strong> ориентир — от 9 до 30 веток в день суммарно.</div>
 </section>
 
-<section class="tg-section" id="tg-7">
+<section class="section">
 <h2>07. Телефоны и рабочие аккаунты</h2>
-<p>Для работы подойдёт практически любой современный смартфон — Android или iPhone.</p>
-<h3>Основные требования</h3>
+<p>Для работы подойдёт современный смартфон на Android или iPhone.</p>
 <ul>
 <li>Возможность установить Instagram и Threads.</li>
 <li>Стабильный доступ к интернету.</li>
 <li>Возможность самостоятельно вести рабочие аккаунты.</li>
 </ul>
-<p>Для работы нужно создать отдельные рабочие аккаунты Threads. Использовать основной личный профиль не нужно. Созданием и оформлением рабочих аккаунтов вы занимаетесь самостоятельно.</p>
-<p>В перспективе предполагается работа минимум с тремя аккаунтами Threads — по одному на каждый телефон. Количество аккаунтов может увеличиваться.</p>
+<p>Для работы нужно создать отдельные аккаунты Threads. Использовать основной личный профиль не нужно.</p>
+<p>В перспективе предполагается работа минимум с тремя аккаунтами — по одному на каждый телефон.</p>
 <h3>Кому принадлежат аккаунты?</h3>
 <p>Аккаунты создаёте вы, поэтому они остаются в вашем распоряжении. При прекращении сотрудничества вы самостоятельно решаете, что с ними делать: переориентировать на другую тематику или удалить.</p>
-<div class="tg-note"><strong>Обратите внимание:</strong> после завершения сотрудничества нельзя продолжать вести эти аккаунты для прежнего проекта или напрямую работать с онлайн-школой, с которой вы познакомились через нашу совместную работу.</div>
+<div class="note"><strong>Обратите внимание:</strong> после завершения сотрудничества нельзя продолжать вести эти аккаунты для прежнего проекта или напрямую работать с онлайн-школой, с которой вы познакомились через нашу совместную работу.</div>
 </section>
 
-<section class="tg-section" id="tg-8">
+<section class="section">
 <h2>08. Необходимые приложения и коммуникация</h2>
-<div class="tg-grid">
-<div class="tg-mini"><strong>Instagram</strong><p>Необходим для работы с аккаунтами.</p></div>
-<div class="tg-mini"><strong>Threads</strong><p>Основная площадка для публикаций и привлечения аудитории.</p></div>
-<div class="tg-mini"><strong>Telegram</strong><p>Рабочая коммуникация и получение информации.</p></div>
+<div class="grid">
+<div class="mini"><strong>Instagram</strong><p>Необходим для работы с аккаунтами.</p></div>
+<div class="mini"><strong>Threads</strong><p>Основная площадка для публикаций.</p></div>
+<div class="mini"><strong>Telegram</strong><p>Рабочая коммуникация и информация.</p></div>
 </div>
-<p>Основная рабочая коммуникация, передача информации о предложениях и взаимодействие со мной происходят в Telegram.</p>
 <p>Вы будете взаимодействовать напрямую со мной — без посредников и дополнительных руководителей.</p>
 </section>
 
-<section class="tg-section" id="tg-9">
+<section class="section">
 <h2>09. Оплата и заработок</h2>
-<div class="tg-pay">
-<p>Ваш доход за одну подтверждённую регистрацию</p>
-<strong>28–70 ₽</strong>
-<p>Конкретная ставка зависит от мероприятия, которое мы анонсируем.</p>
-</div>
-<div class="tg-table-wrap">
+<div class="pay"><p>Ваш доход за одну подтверждённую регистрацию</p><strong>28–70 ₽</strong><p>Конкретная ставка зависит от мероприятия, которое мы анонсируем.</p></div>
+<div class="table-wrap">
 <table>
-<thead><tr><th>Ваша ставка</th><th>Количество регистраций</th><th>Ваш заработок</th></tr></thead>
+<thead><tr><th>Ставка</th><th>Регистрации</th><th>Ваш заработок</th></tr></thead>
 <tbody>
 <tr><td>28 ₽</td><td>10</td><td>280 ₽</td></tr>
 <tr><td>35 ₽</td><td>10</td><td>350 ₽</td></tr>
@@ -246,7 +248,7 @@
 </div>
 <h3>Расчётные ориентиры</h3>
 <p>В качестве ориентира рассматривается 10–20 регистраций с одного аккаунта в день. Это расчётный сценарий, а не гарантированный результат.</p>
-<div class="tg-table-wrap">
+<div class="table-wrap">
 <table>
 <thead><tr><th>Показатель</th><th>1 аккаунт</th><th>3 аккаунта</th></tr></thead>
 <tbody>
@@ -258,20 +260,18 @@
 </tbody>
 </table>
 </div>
-<div class="tg-note">Это расчётные сценарии, а не обещание заработка. Фактическая сумма зависит от количества привлечённых регистраций и ставок по текущим предложениям. Минимального обязательного количества регистраций нет.</div>
+<div class="note">Это расчётные сценарии, а не обещание заработка. Фактическая сумма зависит от количества регистраций и ставки по текущему предложению.</div>
 <h3>Фиксированная часть</h3>
-<p>На старте работа предполагает сдельную оплату. Возможность введения фиксированной части обсуждается индивидуально после того, как вы покажете стабильные результаты и ответственное отношение к работе.</p>
+<p>На старте работа предполагает сдельную оплату. Возможность введения фиксированной части обсуждается индивидуально после появления стабильных результатов.</p>
 </section>
 
-<section class="tg-section" id="tg-10">
+<section class="section">
 <h2>10. Учёт регистраций</h2>
-<p>За вами закрепляется индивидуальная ссылка с UTM-метками.</p>
-<p>Все регистрации, совершённые по этой ссылке, учитываются за вами.</p>
-<p>Я периодически запрашиваю статистику и вношу результаты в общую таблицу. Периодичность получения статистики зависит от организатора и может составлять 3, 5 или 7 дней.</p>
-<div class="tg-note">В общей таблице фиксируется количество регистраций, привлечённых каждым участником команды.</div>
+<p>За вами закрепляется индивидуальная ссылка с UTM-метками. Регистрации, совершённые по этой ссылке, учитываются за вами.</p>
+<p>Я периодически запрашиваю статистику и вношу результаты в общую таблицу. Периодичность зависит от организатора и может составлять 3, 5 или 7 дней.</p>
 </section>
 
-<section class="tg-section" id="tg-11">
+<section class="section">
 <h2>11. Оформление и получение выплат</h2>
 <ul>
 <li>Вы самостоятельно оформляете статус самозанятого.</li>
@@ -279,112 +279,154 @@
 <li>Для получения оплаты вы выставляете счёт.</li>
 <li>Единого фиксированного графика выплат пока нет.</li>
 </ul>
-<p>Сроки расчётов зависят от конкретного мероприятия:</p>
-<ul>
-<li><strong>Марафоны и вебинары:</strong> выплата может быть привязана к началу или завершению мероприятия.</li>
-<li><strong>Постоянно действующие воронки (evergreen):</strong> расчёты могут производиться периодически, например раз в две или четыре недели.</li>
-</ul>
+<p>Сроки расчётов зависят от конкретного мероприятия. Для марафонов и вебинаров выплата может быть привязана к началу или завершению мероприятия. Для постоянно действующих воронок расчёты могут проводиться периодически.</p>
 </section>
 
-<section class="tg-section" id="tg-12">
+<section class="section">
 <h2>12. Подтверждение регистраций</h2>
 <p>Регистрации, совершённые на сайте организатора по вашей индивидуальной ссылке с UTM-метками, засчитываются в ваш результат.</p>
-<div class="tg-note">На данный момент случаев отказа в зачёте таких регистраций не было.</div>
+<div class="note">На данный момент случаев отказа в зачёте таких регистраций не было.</div>
 </section>
 
-<section class="tg-section" id="tg-13">
+<section class="section">
 <h2>13. Опыт и обучение</h2>
-<p>Опыт работы с Threads не обязателен. Можно приступать к работе даже без предыдущего опыта ведения аккаунтов.</p>
-<p>Специального сложного обучения работа не требует.</p>
+<p>Опыт работы с Threads не обязателен. Можно приступать к работе даже без предыдущего опыта.</p>
 <h3>Что я предоставляю</h3>
 <ul>
 <li>Рекомендации по ведению аккаунтов.</li>
 <li>Примеры успешных публикаций.</li>
-<li>Практические советы на основе моего опыта работы.</li>
-<li>Поддержку и возможность задавать вопросы в процессе работы.</li>
+<li>Практические советы на основе моего опыта.</li>
+<li>Поддержку и возможность задавать вопросы.</li>
 </ul>
-<p>Если публикации не набирают просмотров или возникают сложности с привлечением аудитории, я помогу разобраться в ситуации и найти подходящее решение.</p>
 </section>
 
-<section class="tg-section" id="tg-14">
+<section class="section">
 <h2>14. Рабочие предложения</h2>
 <p>Я предоставляю вам информацию о мероприятиях, в которых нужно приглашать участников.</p>
-<p>На данный момент основное направление — онлайн-школы шитья. Это могут быть бесплатные марафоны, вебинары, мастер-классы и другие обучающие мероприятия.</p>
-<p>При появлении новых предложений я буду дополнительно сообщать вам подробности, условия участия и ставку за подтверждённую регистрацию.</p>
+<p>Сейчас основное направление — онлайн-школы шитья. Это могут быть бесплатные марафоны, вебинары, мастер-классы и другие обучающие мероприятия.</p>
+<p>При появлении новых предложений я сообщаю подробности, условия участия и ставку за подтверждённую регистрацию.</p>
 </section>
 
-<section class="tg-section" id="tg-15">
+<section class="section">
 <h2>15. Рабочий график и занятость</h2>
 <p>Работа предполагает свободный график. Нет необходимости постоянно находиться в телефоне.</p>
-<p>Основные публикации можно подготовить заранее и поставить в отложенное размещение. По моему опыту, подготовка и планирование большого количества публикаций на следующий день может занимать около часа.</p>
+<p>Основные публикации можно подготовить заранее и поставить в отложенное размещение.</p>
 <h3>Обязательная активность</h3>
 <ul>
 <li>Публиковать ветки не менее пяти дней в неделю.</li>
 <li>При желании можно работать семь дней в неделю.</li>
-<li>В дни без новых публикаций проверять аккаунты на комментарии и отправлять заинтересованным пользователям ссылки на мероприятия.</li>
+<li>В дни без новых публикаций проверять аккаунты на комментарии и отправлять заинтересованным пользователям ссылки.</li>
 </ul>
-<div class="tg-note">Вы самостоятельно организуете своё время, но должны обеспечивать регулярную работу аккаунтов и своевременно обрабатывать отклики.</div>
+<div class="note">Вы самостоятельно организуете своё время, но должны обеспечивать регулярную работу аккаунтов и своевременно обрабатывать отклики.</div>
 </section>
 
-<section class="tg-section" id="tg-16">
+<section class="section">
 <h2>16. Испытательный период</h2>
-<div class="tg-pay">
-<p>Продолжительность испытательного периода</p>
-<strong>7–14 дней</strong>
-<p>Испытательный период полностью оплачивается.</p>
-</div>
+<div class="pay"><p>Продолжительность испытательного периода</p><strong>7–14 дней</strong><p>Испытательный период полностью оплачивается.</p></div>
 <p>Главный критерий оценки — количество привлечённых регистраций.</p>
 <p>По результатам испытательного периода принимается решение о дальнейшем сотрудничестве.</p>
-<div class="tg-note"><strong>Важно:</strong> все регистрации, полученные в течение испытательного периода, оплачиваются на тех же условиях, что и в обычной работе.</div>
+<div class="note"><strong>Важно:</strong> все регистрации, полученные в течение испытательного периода, оплачиваются на тех же условиях, что и в обычной работе.</div>
+</section>
+</div>
+
+<div class="panel" id="panel-about">
+<section class="about-intro">
+<div class="about-label">О проекте и его основателе</div>
+<h2>Давайте знакомиться</h2>
+<p>Я занимаюсь сферой шитья и онлайн-образования с 2019 года. За это время получил опыт работы с аудиторией, образовательными проектами и продвижением онлайн-школ.</p>
+<p>Сейчас я развиваю новое направление — привлечение участников на бесплатные образовательные мероприятия через Threads.</p>
 </section>
 
-<section class="tg-section" id="tg-faq">
+<section class="section">
+<h2>Мой опыт</h2>
+<div class="grid">
+<div class="mini"><strong>С 2019 года</strong><p>Работа в сфере шитья и онлайн-образования.</p></div>
+<div class="mini"><strong>Сообщество ВКонтакте</strong><p>Опыт развития крупного тематического сообщества и работы с аудиторией.</p></div>
+<div class="mini"><strong>Онлайн-школы</strong><p>Понимание механики привлечения учеников и образовательных воронок.</p></div>
+<div class="mini"><strong>Продвижение</strong><p>Работа с бесплатными мероприятиями, регистрациями и привлечением лидов.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Чем я занимаюсь сейчас</h2>
+<p>Я сотрудничаю со сторонними онлайн-школами и организаторами образовательных мероприятий. Помогаю им привлекать заинтересованных участников на бесплатные вебинары, марафоны и мастер-классы.</p>
+<p>Основное направление на данный момент — онлайн-школы шитья. В перспективе могут появляться и другие тематики.</p>
+</section>
+
+<section class="section">
+<h2>Почему я собираю команду?</h2>
+<p>Я вижу потенциал Threads как площадки для привлечения заинтересованной аудитории. Чтобы развивать это направление, нужны люди, которые готовы создавать контент, тестировать разные подходы и работать на результат.</p>
+<p>Сейчас я самостоятельно занимаюсь организацией работы и набираю первую команду. Поэтому вы будете взаимодействовать непосредственно со мной.</p>
+</section>
+
+<section class="section">
+<h2>Что для меня важно</h2>
+<ul>
+<li>Понятные условия сотрудничества.</li>
+<li>Прозрачный учёт регистраций и выплат.</li>
+<li>Ответственное отношение к договорённостям.</li>
+<li>Готовность самостоятельно создавать и тестировать контент.</li>
+<li>Открытая коммуникация и возможность обсуждать рабочие вопросы.</li>
+</ul>
+<div class="note">Я не обещаю лёгкого заработка без усилий. Результат зависит от вашей активности и качества публикаций. Со своей стороны я предоставляю информацию, рекомендации, примеры и поддержку.</div>
+</section>
+
+<section class="section">
+<h2>Небольшое уточнение</h2>
+<p>Это не большая компания с несколькими отделами и руководителями. Сейчас я формирую небольшую команду и выстраиваю рабочий процесс. Если вам комфортен прямой контакт и самостоятельная работа, возможно, нам будет по пути.</p>
+</section>
+</div>
+
+<div class="panel" id="panel-faq">
+<section class="section">
 <h2>Частые вопросы</h2>
-<details>
-<summary>Нужно ли иметь опыт работы с Threads?</summary>
-<p>Нет. Можно начинать без опыта. Я предоставляю рекомендации, примеры публикаций и поддержку.</p>
-</details>
-<details>
-<summary>Нужно ли продавать обучение?</summary>
-<p>Нет. Нужно заинтересовать пользователя и отправить ему ссылку на мероприятие. Дальше он самостоятельно знакомится с условиями на сайте организатора.</p>
-</details>
-<details>
-<summary>Сколько публикаций нужно делать?</summary>
-<p>Рекомендуется от 3 до 10 веток с одного аккаунта в день. Количество можно корректировать в зависимости от охватов и состояния аккаунта.</p>
-</details>
-<details>
-<summary>Обязательно ли работать каждый день?</summary>
-<p>Нет. Необходимо публиковать ветки не менее пяти дней в неделю. Можно работать семь дней. В дни без публикаций нужно проверять комментарии и отвечать заинтересованным людям.</p>
-</details>
-<details>
-<summary>Есть ли минимальный план по регистрациям?</summary>
-<p>Нет, минимального обязательного количества регистраций нет. Ориентир 10–20 регистраций с аккаунта в день является расчётным сценарием, а не обязательным планом.</p>
-</details>
-<details>
-<summary>Как учитываются мои регистрации?</summary>
-<p>За вами закрепляется индивидуальная ссылка с UTM-метками. Регистрации по ней учитываются в вашем результате.</p>
-</details>
-<details>
-<summary>Оплачивается ли испытательный период?</summary>
-<p>Да. Испытательный период длится 7–14 дней и полностью оплачивается. Все регистрации за это время учитываются на обычных условиях.</p>
-</details>
-<details>
-<summary>Нужно ли сразу оформлять самозанятость?</summary>
-<p>Нет. На первых этапах, во время стажировки, оформлять самозанятость пока не обязательно.</p>
-</details>
-<details>
-<summary>Что будет с моими аккаунтами, если я перестану сотрудничать?</summary>
-<p>Аккаунты остаются в вашем распоряжении. Вы можете переориентировать их на другую тематику или удалить. Продолжать использовать их для прежнего проекта или напрямую работать с онлайн-школой, с которой вы познакомились через совместную работу, нельзя.</p>
-</details>
+<details><summary>Нужно ли иметь опыт работы с Threads?</summary><p>Нет. Можно начинать без опыта. Я предоставляю рекомендации, примеры публикаций и поддержку.</p></details>
+<details><summary>Нужно ли продавать обучение?</summary><p>Нет. Нужно заинтересовать пользователя и отправить ему ссылку на мероприятие. Дальше он самостоятельно знакомится с условиями на сайте организатора.</p></details>
+<details><summary>Сколько публикаций нужно делать?</summary><p>Рекомендуется от 3 до 10 веток с одного аккаунта в день. Количество можно корректировать в зависимости от охватов.</p></details>
+<details><summary>Обязательно ли работать каждый день?</summary><p>Нет. Необходимо публиковать ветки не менее пяти дней в неделю. В дни без публикаций нужно проверять комментарии и отвечать заинтересованным людям.</p></details>
+<details><summary>Есть ли минимальный план по регистрациям?</summary><p>Нет, минимального обязательного количества регистраций нет. Ориентир 10–20 регистраций с аккаунта в день — расчётный сценарий, а не обязательный план.</p></details>
+<details><summary>Как учитываются мои регистрации?</summary><p>За вами закрепляется индивидуальная ссылка с UTM-метками. Регистрации по ней учитываются в вашем результате.</p></details>
+<details><summary>Оплачивается ли испытательный период?</summary><p>Да. Испытательный период длится 7–14 дней и полностью оплачивается.</p></details>
+<details><summary>Нужно ли сразу оформлять самозанятость?</summary><p>Нет. На первых этапах, во время стажировки, оформлять самозанятость пока не обязательно.</p></details>
+<details><summary>Что будет с моими аккаунтами, если я перестану сотрудничать?</summary><p>Аккаунты остаются в вашем распоряжении. Вы можете переориентировать их на другую тематику или удалить. Продолжать использовать их для прежнего проекта или напрямую работать с онлайн-школой, с которой вы познакомились через совместную работу, нельзя.</p></details>
 </section>
-
-<div class="tg-footer">
-Инструкция для Threads-менеджера
-<br>Регулярность, интересный контент и работа с откликами — основа результата.
-<br><a class="tg-top" href="#threads-guide">↑ Вернуться наверх</a>
 </div>
 
-</main>
+<div class="footer">
+Threads-менеджер · Информация о проекте и сотрудничестве
+<br><a class="back" href="#threads-guide">↑ Наверх</a>
 </div>
 </div>
+
+<script>
+(function(){
+ const root=document.getElementById('threads-guide');
+ if(!root)return;
+ const buttons=root.querySelectorAll('.tab');
+ const panels=root.querySelectorAll('.panel');
+
+ buttons.forEach(button=>{
+  button.addEventListener('click',()=>{
+   const name=button.dataset.tab;
+   buttons.forEach(item=>item.classList.toggle('active',item===button));
+   panels.forEach(panel=>{
+    const active=panel.id==='panel-'+name;
+    panel.classList.toggle('active',active);
+    if(active){
+     panel.style.animation='none';
+     void panel.offsetWidth;
+     panel.style.animation='';
+     panel.querySelectorAll('.section').forEach((card,index)=>{
+      card.style.animation='none';
+      void card.offsetWidth;
+      card.style.animation='';
+      card.style.animationDelay=Math.min(index*.045,.5)+'s';
+     });
+    }
+   });
+   root.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+ });
+})();
+</script>
 </div>
